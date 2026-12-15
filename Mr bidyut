@@ -1,0 +1,31 @@
+bot.py
+def welcome_message(name):
+    return f"Welcome {name}! 🎉\nWelcome to our WhatsApp group.\nPlease read the group rules."
+
+def group_rules():
+    return """
+📌 GROUP RULES
+1. Respect everyone.
+2. No spam messages.
+3. No abusive language.
+4. No unwanted links.
+5. Follow admin instructions.
+"""
+
+def auto_reply(message):
+    msg = message.lower()
+
+    if msg == "hi":
+        return "Hello! Welcome to our group ❤️"
+    elif msg == "rules":
+        return group_rules()
+    elif msg == "help":
+        return "Available commands: hi, rules, help"
+
+    return None
+
+
+if __name__ == "__main__":
+    print(welcome_message("Friend"))
+    print(auto_reply("hi"))
+    print(auto_reply("rules"))
